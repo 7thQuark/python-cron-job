@@ -1,0 +1,8 @@
+services:
+  job:
+    build: .
+    environment:
+      CHECK_URL: ${CHECK_URL:-https://example.com}
+    volumes:
+      - ./data:/data   # the SQLite file lives here on your machine
+    restart: unless-stopped
